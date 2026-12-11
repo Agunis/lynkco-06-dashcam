@@ -10,6 +10,13 @@
 > **免责声明**：这不是任何车厂/供应商的官方项目。改车机有风险（可能变砖、影响质保），
 > 只在你自己拥有、且愿意承担后果的车上使用。本项目不含任何厂商私有代码或密钥。
 
+
+## 界面
+
+| 车机上的四路预览 | 转向补盲（右侧透视矫正） | 悬浮窗状态 |
+|---|---|---|
+| ![](docs/screenshots/blind-home.jpg) | ![](docs/screenshots/blind-rectified-right.jpg) | ![](docs/screenshots/overlay-lens.jpg) |
+
 ## 结构
 
 | 目录 | 内容 |
