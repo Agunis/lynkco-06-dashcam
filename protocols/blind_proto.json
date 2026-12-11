@@ -1,0 +1,30 @@
+{
+  "protocol": "dashcam blind share",
+  "note": "引擎 BlindShare -> App BlindSpotService 的补盲流帧头。唯一来源：改这里，然后跑 tools/gen-blind-proto.py 重新生成 protocols/blind_proto.h 与 player/src/com/dashcam/viewer/BlindProto.java（生成结果入库，构建不依赖 python）。",
+  "byte_order": "little",
+  "magic": "0x314C4244",
+  "header_bytes": 20,
+  "fields": [
+    { "name": "magic",    "type": "u32",                     "desc": "固定 magic 'DBL1'，用来识别流/重连对齐" },
+    { "name": "width",    "type": "u16",                     "desc": "负载宽度（像素）" },
+    { "name": "height",   "type": "u16",                     "desc": "负载高度（像素）" },
+    { "name": "side",     "type": "u8",                      "desc": "转向状态，取值见 sides" },
+    { "name": "reserved", "type": "u8",  "count": 3,         "desc": "reserved[0]=像素格式（见 formats），reserved[1..2] 保留置 0" },
+    { "name": "size",     "type": "u32",                     "desc": "负载字节数；0 = 心跳（没有负载）" },
+    { "name": "seq",      "type": "u32",                     "desc": "帧序号，心跳也递增" }
+  ],
+  "sides": [
+    { "name": "none",  "value": 0, "desc": "无信号（只发心跳，App 收起窗口）" },
+    { "name": "left",  "value": 1, "desc": "左后" },
+    { "name": "right", "value": 2, "desc": "右后" },
+    { "name": "both",  "value": 3, "desc": "左右拼接（左在前、右在后）" }
+  ],
+  "formats": [
+    { "name": "rgb565", "value": 0, "desc": "RGB565 像素" },
+    { "name": "yuyv",   "value": 1, "desc": "YUYV422 原始数据（引擎当前实际发送）" }
+  ],
+  "payload": {
+    "bytes_per_pixel": 2,
+    "note": "帧负载共 width*height*2 字节；size=0 时没有负载。reserved[0] 决定按 RGB565 还是 YUYV 解释。"
+  }
+}

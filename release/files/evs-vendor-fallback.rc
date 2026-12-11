@@ -1,0 +1,11 @@
+# 厂商 EVS HAL（LD_PRELOAD 代理版）—— 备用，默认不启动。
+# 引擎异常时：setprop ctl.start vendor.evs-hal-mock
+service vendor.evs-hal-mock /vendor/bin/hw/android.hardware.automotive.evs@1.0-service
+    class hal
+    setenv LD_PRELOAD /vendor/lib64/libevsproxy_preload.so
+    priority -20
+    user root
+    capabilities BLOCK_SUSPEND SYS_NICE DAC_OVERRIDE
+    group root sdcard_rw media_rw
+    ioprio rt 4
+    disabled

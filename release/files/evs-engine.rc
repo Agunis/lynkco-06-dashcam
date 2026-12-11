@@ -1,0 +1,9 @@
+# 独立 EVS 引擎（替代厂商 HAL + LD_PRELOAD 代理）
+# 厂商 HAL 的备用服务在另一个 rc 文件里（disabled，由看门/手动拉起）
+service vendor.dashcam-engine /vendor/bin/evs_proxy_standalone --backend=v4l2
+    class hal
+    seclabel u:r:hal_evs_default:s0
+    priority -20
+    user root
+    capabilities BLOCK_SUSPEND SYS_NICE DAC_OVERRIDE
+    group root sdcard_rw media_rw camera

@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_thumb_round"
+    android:clipToOutline="true">
+
+    <!-- 四路拼图：2x2，无内边距，靠 2dp 缝隙分隔（Photos 风格） -->
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="2"
+        android:rowCount="2">
+
+        <ImageView
+            android:id="@+id/g0"
+            android:layout_width="0dp"
+            android:layout_height="108dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="1dp"
+            android:background="@color/surface_hi"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/g1"
+            android:layout_width="0dp"
+            android:layout_height="108dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="1dp"
+            android:background="@color/surface_hi"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/g2"
+            android:layout_width="0dp"
+            android:layout_height="108dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="1dp"
+            android:background="@color/surface_hi"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/g3"
+            android:layout_width="0dp"
+            android:layout_height="108dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="1dp"
+            android:background="@color/surface_hi"
+            android:scaleType="centerCrop" />
+    </GridLayout>
+
+    <!-- 底部渐变 + 时间/大小 -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/bg_gradient_bottom" />
+
+    <TextView
+        android:id="@+id/g_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="14dp"
+        android:layout_marginBottom="12dp"
+        android:text="14:15:40"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/g_size"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="14dp"
+        android:text="89 MB"
+        android:textColor="#D9FFFFFF"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/g_date"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_marginStart="14dp"
+        android:layout_marginTop="10dp"
+        android:text="11-19"
+        android:textColor="#B3FFFFFF"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/g_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="10dp"
+        android:background="@drawable/bg_pill"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:paddingTop="2dp"
+        android:paddingBottom="2dp"
+        android:text="事件"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/g_check"
+        android:layout_width="26dp"
+        android:layout_height="26dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="10dp"
+        android:background="@drawable/bg_pill"
+        android:gravity="center"
+        android:text="✓"
+        android:textColor="@color/accent"
+        android:textSize="14sp"
+        android:visibility="gone" />
+</FrameLayout>

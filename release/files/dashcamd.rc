@@ -1,0 +1,22 @@
+# dashcamd —— 四路记录仪录制进程（由 init 拉起，不再依赖 adbd）
+#
+# 为什么改成 init 服务：
+#   1) 不依赖 App / adbd：USB 口可以切回 host 模式给 U 盘，录制照常；
+#   2) 服务跑在 init 的 mount namespace 里，能直接看到 /storage/<UUID>（FUSE）；
+#   3) 进程退出由 init 自动重启，不用 App 轮询守护（App 侧只留兜底）。
+#
+# 注意（旧版踩过的坑）：
+#   - 本文件必须落在 /vendor/etc/init/ 且 SELinux 上下文为 vendor_configs_file，
+#     推完要 restorecon；否则 init 解析不到，ctl.start 会失败。
+#   - init 只在开机时解析 rc，所以推完必须重启车机；重启前 App 仍会用 adb 拉起兜底。
+#   - 需要 capabilities：这里一写就是「收窄」到这几项（不写则继承 init 的整套）。
+#     DAC_OVERRIDE/DAC_READ_SEARCH：写 /data/media/0（media_rw 组）、App 私有目录、U 盘；
+#     FOWNER：chmod 别人属主的文件（settings_app.conf 可能属主是 App）；
+#     KILL：自愈时 kill evsrenderengine；SYS_ADMIN：只读 U 盘的 remount；
+#     SYS_NICE：把 360 渲染线程提到 nice -20（没有它 setpriority 会 EPERM）。
+service dashcamd /vendor/bin/dashcamd
+    class late_start
+    user root
+    group root system media_rw
+    capabilities DAC_OVERRIDE DAC_READ_SEARCH FOWNER KILL SYS_ADMIN SYS_NICE
+    seclabel u:r:su:s0

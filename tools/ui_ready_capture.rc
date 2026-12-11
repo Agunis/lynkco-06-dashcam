@@ -1,0 +1,5 @@
+service uiready /system/bin/sh /vendor/bin/ui_ready_capture.sh
+    class main
+    user root
+    seclabel u:r:su:s0
+    oneshot

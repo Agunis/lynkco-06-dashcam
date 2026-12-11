@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 苹果浅色模式 -->
+    <color name="bg">#F2F2F7</color>
+    <color name="dock">#FFFFFF</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_hi">#EFEFF4</color>
+    <color name="stroke">#1F000000</color>
+    <color name="text">#1D1D1F</color>
+    <color name="text_dim">#6E6E73</color>
+    <color name="text_faint">#8E8E93</color>
+    <color name="accent">#007AFF</color>
+    <color name="rec">#34C759</color>
+    <color name="warn">#FF9500</color>
+    <color name="danger">#FF3B30</color>
+    <color name="video_bg">#000000</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

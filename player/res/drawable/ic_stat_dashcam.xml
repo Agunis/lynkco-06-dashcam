@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- evenOdd：镜头是镂空的洞，tint 只染机body，不会再变成实心绿块 -->
+    <path
+        android:fillColor="#FF202124"
+        android:fillType="evenOdd"
+        android:pathData="M3,7.2h3.6l1.4,-2.1h8l1.4,2.1h3.6c0.9,0 1.6,0.7 1.6,1.6v8.2c0,0.9 -0.7,1.6 -1.6,1.6H3c-0.9,0 -1.6,-0.7 -1.6,-1.6V8.8c0,-0.9 0.7,-1.6 1.6,-1.6zM12,9.3a3.4,3.4 0 1,0 0,6.8a3.4,3.4 0 0,0 0,-6.8z" />
+</vector>

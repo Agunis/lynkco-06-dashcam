@@ -1,0 +1,18 @@
+/* 为 Android 11 系统 libjpeg-turbo 2.0.2 手工配置（对齐 AOSP external/libjpeg-turbo） */
+#ifndef JCONFIG_INCLUDED
+#define JCONFIG_INCLUDED
+#define JPEG_LIB_VERSION 62
+#define LIBJPEG_TURBO_VERSION 2.0.2
+#define LIBJPEG_TURBO_VERSION_NUMBER 2000002
+#define C_ARITH_CODING_SUPPORTED 1
+#define D_ARITH_CODING_SUPPORTED 1
+#define MEM_SRCDST_SUPPORTED 1
+#define WITH_SIMD 1
+#define BITS_IN_JSAMPLE 8
+#define HAVE_LOCALE_H 1
+#define HAVE_STDDEF_H 1
+#define HAVE_STDLIB_H 1
+#define HAVE_UNSIGNED_CHAR 1
+#define HAVE_UNSIGNED_SHORT 1
+#define HAVE_PROTOTYPES 1
+#endif

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.dashcam.viewer"
+    android:versionCode="1454"
+    android:versionName="1.4.14">
+
+    <!-- targetSdk 29 + requestLegacyExternalStorage：Android 11 上仍可直接读 /sdcard/DashCam -->
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="29" />
+
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <application
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:largeHeap="true"
+        android:usesCleartextTraffic="true"
+        android:label="四路记录仪回放"
+        android:theme="@style/AppTheme"
+        android:requestLegacyExternalStorage="true">
+
+        <activity android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 录制守护：与悬浮窗解耦，开机无条件启动 -->
+        <service
+            android:name=".CoreService"
+            android:exported="false" />
+
+        <service
+            android:name=".OverlayService"
+            android:exported="false" />
+
+        <service
+            android:name=".BlindSpotService"
+            android:exported="false" />
+
+        <!-- 原生状态栏状态项：车机 SystemUI 插件宿主按这个 action 扫描并实例化，
+             代码运行在 SystemUI 进程里（见 StatusBarPluginService 注释）。 -->
+        <service
+            android:name="com.dashcam.viewer.plugin.StatusBarPluginService"
+            android:exported="true"
+            android:label="四路记录仪 状态栏">
+            <intent-filter>
+                <action android:name="com.flyme.auto.plugin.action.PLUGIN_STATUS_BAR" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name="com.dashcam.viewer.StatusBarActionReceiver"
+            android:exported="false" />
+        <receiver
+            android:name="com.dashcam.viewer.SystemUiReadyReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.ecarx.systemui.SYSTEM_UI_READY" />
+                <action android:name="com.ecarx.intent.action.SYSTEM_READY" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

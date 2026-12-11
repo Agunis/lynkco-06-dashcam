@@ -1,0 +1,14 @@
+build/
+*.o
+*.a
+*.so
+*.apk
+*.idsig
+*.keystore
+*.pk8
+*.pem
+dist_update/
+.carlibs/
+.DS_Store
+__pycache__/
+*.pyc

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <!-- 四路预览：上排 左/前/右 对齐，下排 实时预览(磨砂) / 后路 / 四路播放(磨砂) -->
+    <GridLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:columnCount="3"
+        android:rowCount="2">
+
+        <FrameLayout
+            android:id="@+id/pvLeft"
+            android:layout_row="0" android:layout_column="0"
+            android:layout_width="360dp" android:layout_height="203dp"
+            android:layout_margin="3dp"
+            android:background="@drawable/bg_thumb_round"
+            android:clipToOutline="true">
+            <ImageView android:id="@+id/th2"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/pvFront"
+            android:layout_row="0" android:layout_column="1"
+            android:layout_width="360dp" android:layout_height="203dp"
+            android:layout_margin="3dp"
+            android:background="@drawable/bg_thumb_round"
+            android:clipToOutline="true">
+            <ImageView android:id="@+id/th0"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/pvRight"
+            android:layout_row="0" android:layout_column="2"
+            android:layout_width="360dp" android:layout_height="203dp"
+            android:layout_margin="3dp"
+            android:background="@drawable/bg_thumb_round"
+            android:clipToOutline="true">
+            <ImageView android:id="@+id/th1"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+        </FrameLayout>
+
+        <!-- 磨砂玻璃：实时预览 -->
+        <FrameLayout
+            android:id="@+id/pvLive"
+            android:layout_row="1" android:layout_column="0"
+            android:layout_width="360dp" android:layout_height="203dp"
+            android:layout_margin="3dp"
+            android:background="@drawable/bg_thumb_round"
+            android:clipToOutline="true">
+
+            <ImageView android:id="@+id/glassLiveBg"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+
+            <View
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_glass_scrim" />
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="●"
+                    android:textColor="#E5484D"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="实时预览"
+                    android:textColor="#111418"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/pvRear"
+            android:layout_row="1" android:layout_column="1"
+            android:layout_width="360dp" android:layout_height="203dp"
+            android:layout_margin="3dp"
+            android:background="@drawable/bg_thumb_round"
+            android:clipToOutline="true">
+            <ImageView android:id="@+id/th3"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+        </FrameLayout>
+
+        <!-- 磨砂玻璃：四路一起播放 -->
+        <FrameLayout
+            android:id="@+id/pvPlayAll"
+            android:layout_row="1" android:layout_column="2"
+            android:layout_width="360dp" android:layout_height="203dp"
+            android:layout_margin="3dp"
+            android:background="@drawable/bg_thumb_round"
+            android:clipToOutline="true">
+
+            <ImageView android:id="@+id/glassPlayBg"
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:scaleType="centerCrop" />
+
+            <View
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:background="@drawable/bg_glass_scrim" />
+
+            <LinearLayout
+                android:layout_width="match_parent" android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="▶"
+                    android:textColor="#0A84FF"
+                    android:textSize="22sp" />
+
+                <TextView
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="四路播放"
+                    android:textColor="#111418"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </FrameLayout>
+    </GridLayout>
+
+    <TextView
+        android:id="@+id/tlTime"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="--:--:--"
+        android:textColor="@color/text"
+        android:textSize="22sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tlSub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="拖动时间轴选择片段"
+        android:textColor="@color/text_dim"
+        android:textSize="14sp" />
+
+    <!-- 日期条 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tlToday"
+            android:layout_width="96dp"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_button_soft"
+            android:gravity="center"
+            android:text="今天"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/tlPrevDay"
+            android:layout_width="96dp"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:text="‹"
+            android:textColor="@color/text_dim"
+            android:textSize="30sp" />
+
+        <TextView
+            android:id="@+id/tlDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="110dp"
+            android:gravity="center"
+            android:text="今天"
+            android:textColor="@color/text"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tlNextDay"
+            android:layout_width="96dp"
+            android:layout_height="56dp"
+            android:gravity="center"
+            android:text="›"
+            android:textColor="@color/text_dim"
+            android:textSize="30sp" />
+
+        <TextView
+            android:id="@+id/tlPhotos"
+            android:layout_width="96dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_button_soft"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:text="全部"
+            android:textColor="@color/text"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 时间轴移动到最后 -->
+    <com.dashcam.viewer.TimelineView
+        android:id="@+id/tlView"
+        android:layout_width="match_parent"
+        android:layout_height="170dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_card_soft" />
+</LinearLayout>

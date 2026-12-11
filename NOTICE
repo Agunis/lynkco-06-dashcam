@@ -1,0 +1,18 @@
+本仓库包含以下第三方组件（各自遵循原许可）：
+
+1. EVS HIDL 绑定头（hidl/gen/, hidl/incs/）
+   Android Open Source Project — Apache License 2.0
+
+2. qrcodegen.c / qrcodegen.h（recorder/）
+   QR Code generator library © Project Nayuki — MIT License
+
+3. jpeg-inc/（recorder/）
+   Independent JPEG Group 头文件 — IJG License（见文件内声明）
+
+4. Android 平台 API（player/）
+   编译时链接 android.jar（Apache-2.0）
+
+构建 App 还需要（未随仓库分发）：
+   - AndroidX Media3（Apache-2.0）
+   - Guava（Apache-2.0）
+   - 高德地图 SDK（AMap，按其商业许可自行获取）
